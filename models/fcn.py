@@ -62,7 +62,7 @@ class FCN8(BaseModel):
             self.big_pool4 = nn.Sequential(*self.features[17:24])
             self.big_pool5 = nn.Sequential(*self.features[24:])
         if self.mode == 2 or self.mode == 3:
-            self.big_attention = _Ctrans(512, 512)
+            self.big_attention = _Ctrans(512, 512, lr_mult=1.0, weight_init_scale=1.0)
 
         # Adjust the depth of pool3 and pool4 to num_classe
         self.adj_pool3 = nn.Conv2d(256, num_classes, kernel_size=1)

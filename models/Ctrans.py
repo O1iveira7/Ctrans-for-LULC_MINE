@@ -3,8 +3,8 @@ import torch.nn.functional as F
 from torch import nn
 from torch.nn import init
 import math
-from visual_transformer_noxin import FilterBasedTokenizer, Transformer, Projector
-from eca_module import eca_layer
+from models.visual_transformer_noxin import FilterBasedTokenizer, Transformer, Projector
+from models.eca_module import eca_layer
 
 class _Ctrans(nn.Module):
 
@@ -37,7 +37,7 @@ class _Ctrans(nn.Module):
         self.eca_layer = eca_layer(512*3)
         self.token = FilterBasedTokenizer(512)
         self.transformer = Transformer(512)
-        self.pro = Projector(512)
+        self.pro = Projector(512,512)
 
         self.out_1 = conv_nd(512, 512, kernel_size=1)
         self.out_2 = conv_nd(512, 512, kernel_size=1)
@@ -155,6 +155,6 @@ class _Ctrans(nn.Module):
         return out
 
 
-class FCtL(_FCtL):
-    def __init__(self, inplanes, planes, lr_mult=None, weight_init_scale=1.0):
-        super(FCtL, self).__init__(inplanes=inplanes, planes=planes, lr_mult=lr_mult, weight_init_scale=weight_init_scale)
+# class FCtL(_FCtL):
+#     def __init__(self, inplanes, planes, lr_mult=None, weight_init_scale=1.0):
+#         super(FCtL, self).__init__(inplanes=inplanes, planes=planes, lr_mult=lr_mult, weight_init_scale=weight_init_scale)

@@ -91,7 +91,7 @@ optimizer = get_optimizer(model, learning_rate)
 scheduler = LR_Scheduler('poly', learning_rate, num_epochs, len(dataloader_train)) 
 ##################################
 
-criterion1 = FocalLoss(gamma=3)
+criterion1 = FocalLoss(gamma=3,ignore=255)
 criterion = lambda x,y: criterion1(x, y)
 
 if val:

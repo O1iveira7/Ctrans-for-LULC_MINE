@@ -2,4 +2,4 @@ numpy
 tqdm
 tensorboardX
 Pillow
-opencv-python==3.4.4.19
+opencv-python>=3.4.4.19,<3.5
